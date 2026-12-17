@@ -1,0 +1,44 @@
+name: audio-bridge
+services:
+  spotify:
+    image: docker.io/giof71/librespot:bookworm-2026-03-14@sha256:0c7cd19a49547cd0e34ac7c6d9aadd4b2703c5cb13acd1dbfd4982c311d478fb
+    network_mode: host
+    init: true
+    restart: "no"
+    user: "${AUDIO_UID:?run scripts/install.sh}:${AUDIO_GID:?run scripts/install.sh}"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    entrypoint: ["/usr/bin/librespot"]
+    command:
+      - --name
+      - "${DEVICE_NAME:-Audio Bridge}"
+      - --backend
+      - pulseaudio
+      - --device-type
+      - speaker
+      - --bitrate
+      - "320"
+      - --initial-volume
+      - "${INITIAL_VOLUME:-50}"
+      - --system-cache
+      - /data/system-cache
+      - --zeroconf-backend
+      - libmdns
+      - --zeroconf-port
+      - "${ZEROCONF_PORT:-24879}"
+    environment:
+      PULSE_PROP: node.dont-fallback=true node.dont-reconnect=true
+      PULSE_SERVER: unix:/pulse/native
+      PULSE_SINK: audio_bridge_spotify
+    volumes:
+      - type: bind
+        source: ${PULSE_DIR:?run scripts/install.sh}
+        target: /pulse
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data/spotify
+        target: /data/system-cache
+        bind:
+          create_host_path: false

@@ -1,0 +1,10 @@
+[Unit]
+Description=Retry the chosen Audio Bridge Bluetooth speaker regularly
+
+[Timer]
+OnBootSec=10
+OnUnitInactiveSec=20
+AccuracySec=2
+
+[Install]
+WantedBy=timers.target

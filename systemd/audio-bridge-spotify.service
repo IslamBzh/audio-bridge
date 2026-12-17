@@ -1,0 +1,18 @@
+[Unit]
+Description=Audio Bridge Spotify Connect
+Requires=pipewire-pulse.socket
+Wants=wireplumber.service
+After=pipewire-pulse.socket wireplumber.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/audio-bridge
+ExecStartPre=%h/.local/share/audio-bridge/scripts/bluetooth-reconnect.sh --init-audio
+ExecStart=/usr/bin/env docker compose up --abort-on-container-exit --exit-code-from spotify
+ExecStop=-/usr/bin/env docker compose down --timeout 10
+Restart=always
+RestartSec=15
+TimeoutStopSec=40
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=Audio Bridge local Bluetooth control panel
+Wants=pipewire-pulse.socket
+After=pipewire-pulse.socket wireplumber.service
+
+[Service]
+WorkingDirectory=%h/.local/share/audio-bridge
+ExecStart=/usr/bin/python3 web/server.py
+Environment=PYTHONDONTWRITEBYTECODE=1
+NoNewPrivileges=true
+UMask=0077
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

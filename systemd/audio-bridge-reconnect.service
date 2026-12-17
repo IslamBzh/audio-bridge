@@ -1,0 +1,10 @@
+[Unit]
+Description=Reconnect the chosen Audio Bridge Bluetooth speaker
+Requires=pipewire-pulse.socket
+After=pipewire-pulse.socket wireplumber.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/audio-bridge
+ExecStart=%h/.local/share/audio-bridge/scripts/bluetooth-reconnect.sh
+TimeoutStartSec=25

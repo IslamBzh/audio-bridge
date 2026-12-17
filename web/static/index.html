@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Bridge · Bluetooth</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main>
+<header><p class="kicker">AUDIO BRIDGE / BLUETOOTH</p><h1>Подключите колонку</h1>
+<p>Выберите устройство, на которое Audio Bridge будет выводить звук Spotify.</p></header>
+<section id="mode" class="mode" hidden aria-label="Режим работы"><strong>Демонстрация</strong> · Устройства условные, Bluetooth не используется.</section>
+<section class="panel" aria-labelledby="devices-heading"><div class="toolbar">
+<div><h2 id="devices-heading">Устройства</h2><p id="adapter">Проверяем Bluetooth…</p></div>
+<div class="controls"><button id="refresh" type="button">Обновить</button><button id="scan" type="button" class="primary" disabled>Найти устройства</button></div></div>
+<p id="message" role="status" aria-live="polite">Запускаем панель…</p>
+<div id="devices" aria-busy="true"></div></section>
+<aside><strong>Не видите колонку?</strong> Включите на ней режим сопряжения. Если она уже подключена к телефону, отключите её там и повторите поиск.</aside>
+</main></body></html>
